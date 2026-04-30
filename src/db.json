@@ -1,0 +1,23 @@
+{
+  "users": [
+    {
+      "username": "Tuqay",
+      "password": "tugi123",
+      "gender": "male",
+      "id": "12"
+    },
+    {
+      "username": "elnur",
+      "password": "elnurpesi",
+      "gender": "female",
+      "id": "13"
+    },
+    {
+      "username": "Saleh",
+      "password": "saleh123",
+      "gender": "female",
+      "id": "XYMGeFlp83E"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
