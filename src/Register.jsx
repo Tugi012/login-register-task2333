@@ -12,21 +12,24 @@ import {
 import React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
-import * as yup from "yup"
+import * as yup from "yup";
 import { registerUser } from "./redux/loginSlice";
 import { useNavigate } from "react-router-dom";
 import { yupResolver } from "@hookform/resolvers/yup";
 
-
-
-
 const schema = yup.object().shape({
-  username:yup.string().required('bos qala bilmez').min(3,'minimum 3 dostum').max(10,'max 10 '),
-  password: yup.string().required('koduvu yaz!!!').min(6,'6 dene yaz!!!!'),
-  confirmPassword: yup.string().required('tekrar sifre yazilamlidi').oneOf([yup.ref('password'),null],'sifreler eyni deil') ,
-  gender: yup.string().required('cinsivi sec !!!')
-
-})
+  username: yup
+    .string()
+    .required("bos qala bilmez")
+    .min(3, "minimum 3 simvol")
+    .max(10, "max 10 "),
+  password: yup.string().required("koduvu yaz!!!").min(6, "6 dene yaz!!!!"),
+  confirmPassword: yup
+    .string()
+    .required("tekrar sifre yazilamlidi")
+    .oneOf([yup.ref("password"), null], "sifreler eyni deil"),
+  gender: yup.string().required("cinsivi sec !!!"),
+});
 
 function Register() {
   const dispatch = useDispatch();
@@ -44,7 +47,7 @@ function Register() {
       confirmPassword: "",
       gender: "",
     },
-    resolver: yupResolver(schema)
+    resolver: yupResolver(schema),
   });
 
   const onSubmit = (data) => {
@@ -118,7 +121,12 @@ function Register() {
           </Typography>
         </FormControl>
 
-        <Button type="submit" variant="contained" color="primary" disabled={status === 'loading'}>
+        <Button
+          type="submit"
+          variant="contained"
+          color="primary"
+          disabled={status === "loading"}
+        >
           Register
         </Button>
       </Box>

@@ -55,10 +55,10 @@ function Login() {
           label="password"
           margin="normal"
           {...register("password", {
-            required: "Bos qoyma gijdlag",
+            required: "Bos qoyma ",
             minLength: {
               value: 6,
-              message: "Minimum 6 dene simvol yaz blet!",
+              message: "Minimum 6 dene simvol yaz!",
             },
           })}
           error={!!errors.password}
